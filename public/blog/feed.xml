@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Saim Zaib, Blog</title>
+    <link>https://saimzaib.tech/blog</link>
+    <atom:link href="https://saimzaib.tech/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Research notes on network security, mobile networks, cloud infrastructure and DevSecOps.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Dec 2026 04:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Calls On, Data Off: How Azad Kashmir's Blackout Works and How People Get Around It</title>
+      <link>https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown</link>
+      <guid isPermaLink="true">https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown</guid>
+      <pubDate>Sun, 06 Dec 2026 04:00:00 GMT</pubDate>
+      <author>saimzaib.official@gmail.com (Saim Zaib)</author>
+      <category>Network Security</category>
+      <description>How operators in Azad Kashmir cut mobile data while calls kept working, why SMS kept failing, and how roaming SIMs and antennas aimed at Murree slip past it.</description>
+    </item>
+  </channel>
+</rss>

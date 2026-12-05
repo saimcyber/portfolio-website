@@ -9,3 +9,4 @@
 .nav-progress { position: fixed; height: 2px; width: 100%; background: var(--accentColor); left: 0; top: 0; z-index: 10000; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media (max-width: 1000px) { .navbar-connect { display: none; } .header ul { gap: 24px; } }
 @media (max-width: 700px) { .header { width: calc(100% - 28px); top: 10px; padding: 12px 16px 8px; gap: 8px; flex-wrap: wrap; } .navbar-title { font-size: 15px; } .header ul { width: 100%; justify-content: space-between; gap: 10px; } .header ul a { font-size: 9px; min-height: 24px; display: flex; align-items: center; } }
+@media (max-width: 400px) { .header ul { gap: 4px; } .header ul a { letter-spacing: .4px; } }

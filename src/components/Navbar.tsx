@@ -98,6 +98,11 @@ const Navbar = () => {
             </a>
           </li>
           <li>
+            <a href="/blog">
+              <HoverLinks text="BLOG" />
+            </a>
+          </li>
+          <li>
             <a data-href="#contact" href="#contact" aria-current={active === "contact" ? "location" : undefined}>
               <HoverLinks text="CONTACT" />
             </a>

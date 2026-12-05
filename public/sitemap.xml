@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://saimzaib.tech/</loc>
+  </url>
+  <url>
+    <loc>https://saimzaib.tech/blog</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://saimzaib.tech/images/blog/ajk-shutdown/og-calls-on-data-off.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://saimzaib.tech/images/blog/ajk-shutdown/blackout-edge-map.svg</image:loc>
+    </image:image>
   </url>
 </urlset>

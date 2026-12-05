@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b080c" />
+    <title>How the AJK Mobile Data Shutdown Works | Saim Zaib</title>
+    <meta
+      name="description"
+      content="How operators in Azad Kashmir cut mobile data while calls kept working, why SMS kept failing, and how roaming SIMs and antennas aimed at Murree slip past it."
+    />
+    <link rel="canonical" href="https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown" />
+    <meta name="author" content="Saim Zaib" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="google-site-verification" content="_TBSR8scVtn0A4k2TE9DL_XOj5Gx2wHpDLvjAuL1Bws" />
+    <link rel="alternate" type="application/rss+xml" title="Saim Zaib, Blog" href="https://saimzaib.tech/blog/feed.xml" />
+
+    <link rel="preload" href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown" />
+    <meta property="og:site_name" content="Saim Zaib" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Calls On, Data Off: How Azad Kashmir's Blackout Works and How People Get Around It" />
+    <meta
+      property="og:description"
+      content="A network security look at the AJK mobile data shutdown: where operators cut data, why SMS failed, and how roaming SIMs and Murree antennas get around it."
+    />
+    <meta property="og:image" content="https://saimzaib.tech/images/blog/ajk-shutdown/og-calls-on-data-off.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Calls On, Data Off. How Azad Kashmir's mobile data shutdown works, by Saim Zaib" />
+    <meta property="article:published_time" content="2026-12-06T09:00:00+05:00" />
+    <meta property="article:modified_time" content="2026-12-06T09:00:00+05:00" />
+    <meta property="article:author" content="https://saimzaib.tech/" />
+    <meta property="article:section" content="Network Security" />
+    <meta property="article:tag" content="Internet shutdown" />
+    <meta property="article:tag" content="Mobile networks" />
+    <meta property="article:tag" content="Telecom security" />
+    <meta property="article:tag" content="Roaming" />
+    <meta property="article:tag" content="Azad Kashmir" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calls On, Data Off: How the AJK Mobile Data Shutdown Works" />
+    <meta
+      name="twitter:description"
+      content="Where operators cut data, why SMS failed, and how roaming SIMs and Murree antennas slip past a regional mobile data shutdown."
+    />
+    <meta name="twitter:image" content="https://saimzaib.tech/images/blog/ajk-shutdown/og-calls-on-data-off.png" />
+    <meta name="twitter:image:alt" content="Calls On, Data Off. How Azad Kashmir's mobile data shutdown works, by Saim Zaib" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown#article",
+            "headline": "Calls On, Data Off: How Azad Kashmir's Blackout Works and How People Get Around It",
+            "description": "How operators in Azad Kashmir cut mobile data while calls kept working, why SMS kept failing, and how roaming SIMs and antennas aimed at Murree slip past it.",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://saimzaib.tech/images/blog/ajk-shutdown/og-calls-on-data-off.png",
+              "width": 1200,
+              "height": 630
+            },
+            "datePublished": "2026-12-06T09:00:00+05:00",
+            "dateModified": "2026-12-06T09:00:00+05:00",
+            "author": {
+              "@type": "Person",
+              "@id": "https://saimzaib.tech/#person",
+              "name": "Saim Zaib",
+              "url": "https://saimzaib.tech/",
+              "sameAs": ["https://github.com/saimcyber", "https://linkedin.com/in/saimzaib"]
+            },
+            "publisher": { "@id": "https://saimzaib.tech/#person" },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown"
+            },
+            "isPartOf": { "@id": "https://saimzaib.tech/blog#blog" },
+            "articleSection": "Network Security",
+            "keywords": "AJK internet shutdown, mobile data shutdown, home-routed roaming, GTP tunnel, SDCCH, SMS congestion, telecom security, Pakistan",
+            "about": ["Internet shutdown", "Mobile network architecture", "International roaming", "Telecom security"],
+            "wordCount": 3200,
+            "timeRequired": "PT14M",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://saimzaib.tech/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saimzaib.tech/blog" },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Calls On, Data Off",
+                "item": "https://saimzaib.tech/blog/calls-on-data-off-ajk-mobile-data-shutdown"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="blog-body">
+    <a class="skip-link" href="#article">Skip to article</a>
+    <nav class="header" aria-label="Main navigation">
+      <a href="/" aria-label="Saim Zaib home" class="navbar-title">Saim Zaib<span>.</span></a>
+      <a href="mailto:saimzaib.official@gmail.com" class="navbar-connect">Let's talk ↗</a>
+      <ul>
+        <li><a href="/"><div class="hover-link"><div class="hover-in">HOME <div aria-hidden="true">HOME</div></div></div></a></li>
+        <li><a href="/#about"><div class="hover-link"><div class="hover-in">ABOUT <div aria-hidden="true">ABOUT</div></div></div></a></li>
+        <li><a href="/#career"><div class="hover-link"><div class="hover-in">CAREER <div aria-hidden="true">CAREER</div></div></div></a></li>
+        <li><a href="/#work"><div class="hover-link"><div class="hover-in">WORK <div aria-hidden="true">WORK</div></div></div></a></li>
+        <li><a href="/blog" aria-current="page"><div class="hover-link"><div class="hover-in">BLOG <div aria-hidden="true">BLOG</div></div></div></a></li>
+        <li><a href="/#contact"><div class="hover-link"><div class="hover-in">CONTACT <div aria-hidden="true">CONTACT</div></div></div></a></li>
+      </ul>
+    </nav>
+    <div class="nav-progress" aria-hidden="true"></div>
+
+    <main class="post" id="article">
+      <article>
+        <header class="post-header">
+          <nav class="post-crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Calls On, Data Off</span>
+          </nav>
+          <p class="section-eyebrow">Research · Mobile network security</p>
+          <h1>Calls On, Data Off: How Azad Kashmir's Blackout Works and How People Get Around It</h1>
+          <p class="post-dek">
+            A network-level look at how operators switched off mobile data while voice kept working, why SMS kept failing,
+            and which paths still let data out.
+          </p>
+          <div class="post-meta">
+            <span>By <a href="/" rel="author">Saim Zaib</a></span>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-12-06">6 December 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>14 min read</span>
+          </div>
+        </header>
+
+        <nav class="post-toc" aria-labelledby="toc-title">
+          <p class="section-eyebrow" id="toc-title">On this page</p>
+          <ol>
+            <li><a href="#why">Why I looked into this</a></li>
+            <li><a href="#terms">Terms used in this post</a></li>
+            <li><a href="#rollout">How the shutdown rolled out</a></li>
+            <li><a href="#edge">Where the blackout ends</a></li>
+            <li><a href="#core">How an operator kills data but keeps calls</a></li>
+            <li><a href="#sms">Why SMS keeps failing</a></li>
+            <li><a href="#simplest">First, the simplest explanation</a></li>
+            <li><a href="#roaming">Foreign SIMs and the roaming path</a></li>
+            <li><a href="#antennas">Antennas pointed at Murree</a></li>
+            <li><a href="#dsl">Approved DSL lines and satellite</a></li>
+            <li><a href="#logs">Does the state really have no logs?</a></li>
+            <li><a href="#close">How an operator could close each gap</a></li>
+            <li><a href="#limits">What I could not verify</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </nav>
+
+        <div class="post-body">
+          <section id="why" aria-labelledby="why-h">
+            <h2 id="why-h">Why I looked into this</h2>
+            <p>Since 5 June 2026, people across large parts of Azad Jammu and Kashmir (AJK) have been able to make phone calls but not use mobile data. Videos from Rawalakot still reached social media, and by local accounts some went out as live streams. That gap caught my attention: if the network had data switched off, how were those packets leaving the region?</p>
+            <p>I am a cybersecurity researcher and a BS Cyber Security student at FAST-NUCES Islamabad. This post is network research and stays on the technology. I wanted to understand how an operator kills data while keeping voice alive, why SMS became so unreliable, and which routes can still get a phone online. I built it from news reports, telecom standards and my own reasoning about how Pakistani mobile networks are put together. Where I am guessing, I say so.</p>
+          </section>
+
+          <section id="terms" aria-labelledby="terms-h">
+            <h2 id="terms-h">Terms used in this post</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">Why it matters here</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">IMSI</th><td>The subscriber ID stored on a SIM</td><td>The network sees it for every phone, roaming SIMs included</td></tr>
+                  <tr><th scope="row">IMEI</th><td>The hardware ID of the handset</td><td>Logged when the phone joins the network</td></tr>
+                  <tr><th scope="row">MSC</th><td>The switch that handles calls and classic SMS</td><td>The part that stayed on</td></tr>
+                  <tr><th scope="row">MME / SGSN</th><td>The 4G and 2G/3G nodes that open data sessions</td><td>One place data can be refused</td></tr>
+                  <tr><th scope="row">SGW / PGW</th><td>The gateways that carry data; the PGW gives the phone its IP address</td><td>The door to the internet</td></tr>
+                  <tr><th scope="row">APN</th><td>The name of the data service a phone asks for</td><td>Where a gateway block is applied</td></tr>
+                  <tr><th scope="row">TAC / LAC</th><td>IDs for groups of cells in one area</td><td>Let an operator target a district</td></tr>
+                  <tr><th scope="row">SDCCH</th><td>A small 2G signalling channel that also carries SMS</td><td>The SMS bottleneck</td></tr>
+                  <tr><th scope="row">GTP tunnel (S8)</th><td>The tunnel that carries a roaming phone's data back to its home operator</td><td>The roaming bypass</td></tr>
+                  <tr><th scope="row">IPX</th><td>The private network that links mobile operators worldwide</td><td>Carries roaming tunnels between countries</td></tr>
+                  <tr><th scope="row">Timing advance</th><td>A timing correction that depends on distance from the tower</td><td>Shows how far a phone is from the cell</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="rollout" aria-labelledby="rollout-h">
+            <h2 id="rollout-h">How the shutdown rolled out</h2>
+            <p>Mobile data and broadband across AJK were suspended at 11:30 pm on 5 June 2026, after the AJK government banned the Jammu Kashmir Joint Awami Action Committee (JAAC) ahead of a planned march (<a href="https://arynews.tv/ajk-moves-to-restore-internet-services-31-august-2026" target="_blank" rel="noopener noreferrer">ARY News</a>). Service has come back in stages since then, district by district and one service type at a time, with the Poonch division last in line.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Date (2026)</th><th scope="col">Change in connectivity</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">19 Oct</th><td>Mobile internet back in Muzaffarabad after about 130 days; Rawalakot, Bagh, Kotli and Sudhnoti still without it (<a href="https://en.dailypakistan.com.pk/19-Oct-2026/muzaffarabad-parts-of-azad-kashmir-gets-mobile-internet-back-after-130-day-shutdown" target="_blank" rel="noopener noreferrer">Daily Pakistan</a>)</td></tr>
+                  <tr><th scope="row">mid-Sep</th><td>Broadband and DSL restored across AJK after 99 days; 3G and 4G stay off (<a href="https://tribune.com.pk/story/2629094/broadband-internet-restored-across-ajk-after-99-day-suspension" target="_blank" rel="noopener noreferrer">Express Tribune</a>)</td></tr>
+                  <tr><th scope="row">31 Aug</th><td>Phased restoration in eight districts; Rawalakot and Sudhnoti stay fully suspended (<a href="https://www.dawn.com/news/2026476/ajk-govt-announces-phased-restoration-of-internet-services" target="_blank" rel="noopener noreferrer">Dawn</a>)</td></tr>
+                  <tr><th scope="row">23 Jul</th><td>Mirpur division gets cellular data and fixed-line internet back after 48 days (<a href="https://www.dawn.com/news/2017932" target="_blank" rel="noopener noreferrer">Dawn</a>)</td></tr>
+                  <tr><th scope="row">5 Jun</th><td>Mobile data and broadband suspended across AJK; voice calls stay available (<a href="https://arynews.tv/ajk-moves-to-restore-internet-services-31-august-2026" target="_blank" rel="noopener noreferrer">ARY News</a>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The legal trigger sits in Section 54 of the Pakistan Telecommunication (Re-organisation) Act 1996. Security agencies send requests to the National Crisis Management Cell in the Interior Ministry, which decides; the PTA passes the order to operators, who must comply (<a href="https://opiniojuris.org/2026/09/15/a-digital-architecture-of-disruption-and-silence-the-internet-shutdown-in-pakistan-administered-kashmir/" target="_blank" rel="noopener noreferrer">Opinio Juris</a>).</p>
+            <p>Voice never fully went dark, but it degraded. A Poonch resident told Al Jazeera that calls drop mid-conversation or come through too broken to follow (<a href="https://www.aljazeera.com/features/2026/7/24/collapsed-roadblocks-internet-blackout-leave-pakistani-kashmir-in-limbo" target="_blank" rel="noopener noreferrer">Al Jazeera</a>). As of early December I found no report that mobile data is back in Rawalakot, Sudhnoti, Bagh or Kotli.</p>
+          </section>
+
+          <section id="edge" aria-labelledby="edge-h">
+            <h2 id="edge-h">Where the blackout ends</h2>
+            <p>The hardest-hit towns sit a short hop across the Jhelum from Murree district, which stayed on Pakistan's normal network for most of the shutdown.</p>
+            <figure class="post-figure">
+              <img src="/images/blog/ajk-shutdown/blackout-edge-map.svg" width="760" height="800" alt="Map of the AJK blackout edge. Murree and Kotli Sattian cell sites in Punjab sit west of the Jhelum river. Rawalakot is 34 km from Murree, Bagh 36 km, and Pallandri in Sudhnoti 18 km from Kotli Sattian. Rawalakot and Pallandri have all internet suspended; Bagh and Dhirkot have mobile data off." />
+              <figcaption>The edge of the shutdown and the Punjab cell sites across the river. Schematic, positions approximate.</figcaption>
+            </figure>
+            <p>Rawalakot and Sudhnoti stayed fully cut after the 31 August order. Bagh and Kotli got limited DSL for banks and schools only. Muzaffarabad got mobile data back on 19 October. Murree and Kotli Sattian, on the Punjab bank, are close enough that their towers matter for the antenna workaround described below.</p>
+          </section>
+
+          <section id="core" aria-labelledby="core-h">
+            <h2 id="core-h">How an operator kills data but keeps calls</h2>
+            <p>A mobile network runs voice and data through two separate halves of its core, so an operator can close one and leave the other open. Calls and classic SMS go through the circuit-switched side, built around the Mobile Switching Centre (MSC). Data goes through the packet-switched side: the SGSN on 2G and 3G, and on 4G the MME, the Serving Gateway (SGW) and the Packet Gateway (PGW). The PGW hands your phone its IP address and is the actual door to the internet.</p>
+            <p>I could not find out which lever Pakistani operators pulled in AJK. They have at least three, and each leaves a different gap:</p>
+            <ol>
+              <li>Switch off or bar the 4G and 3G cells inside the listed area. Phones drop to 2G GSM, which still carries calls and SMS. VoLTE calls ride on 4G data, so they fall back to 2G as well and every call in the district lands on the oldest, smallest layer of the network.</li>
+              <li>Refuse data sessions in the core for phones registered in certain location or tracking areas (LAC on 2G/3G, TAC on 4G). The radio stays up and the phone shows bars, but the MME or SGSN rejects the request to open a data bearer. The GSMA roaming guideline IR.88 has a whole section on TAC and LAC restrictions, so the tooling exists (<a href="https://www.gsma.com/newsroom/wp-content/uploads/IR.88-v25.0-7.pdf" target="_blank" rel="noopener noreferrer">GSMA IR.88</a>).</li>
+              <li>Block traffic at the operator's own PGW, APN or internet gateway. This is the easiest switch to flip, and the weakest, because it only stops traffic that actually passes through that gateway.</li>
+            </ol>
+            <figure class="post-figure">
+              <img src="/images/blog/ajk-shutdown/mobile-core-cut-points.svg" width="760" height="480" loading="lazy" decoding="async" alt="Diagram of a mobile core. A phone connects to a cell site, which splits into a voice lane through the MSC to other phones, and a data lane through the MME or SGSN, the SGW and PGW, to the internet. Three red markers show where data can be cut: at the cell, at the MME, and at the operator's gateway." />
+              <figcaption>Calls and data take separate paths through the core, with three places to cut data.</figcaption>
+            </figure>
+            <p>The voice path never touches the data gateways, which is why calls kept working while every lever on the data path was available.</p>
+            <p>Levers 1 and 2 follow the map of cell sites, and cell coverage never lines up neatly with a district boundary. Lever 3 follows the path of the traffic, and some traffic takes a different path. Those two facts explain both workarounds later in this post.</p>
+            <p>This is also why a VPN does nothing during a shutdown. A VPN encrypts your traffic and sends it to a server abroad, but it rides on top of a working data connection. When a government blocks one website or app, the data path stays open and a VPN can route around the block. In a shutdown the operator closes the data path itself, so the VPN app has nothing to connect over.</p>
+          </section>
+
+          <section id="sms" aria-labelledby="sms-h">
+            <h2 id="sms-h">Why SMS keeps failing</h2>
+            <p>Accounts from inside the blackout describe the same pattern: roughly one SMS in every five or six fails, and when the network is busy and you keep re-sending, only about one in three reaches the other side. These are user reports, not measurements, but the pattern fits how SMS works on 2G.</p>
+            <p>SMS was designed to ride on the network's signalling channels in the gaps between call control traffic (<a href="https://en.wikipedia.org/wiki/SMS" target="_blank" rel="noopener noreferrer">Wikipedia: SMS</a>). On a GSM cell that channel is the SDCCH, and each cell has only a few of them. The same SDCCHs also carry call setup and location updates. Once 4G and 3G go dark, every phone in the area camps on 2G and all three jobs fight over the same small pool. When no SDCCH is free, the cell blocks the request and your phone shows "message failed" (<a href="https://www.slideshare.net/slideshow/gsm-channel-concept-and-sdcch/15437385" target="_blank" rel="noopener noreferrer">SDCCH congestion notes</a>).</p>
+            <p>Re-sending makes it worse. Every retry is another request for an SDCCH, so a crowd of people hammering "send" turns congestion into a retry storm, and the success rate drops further. That matches the one-in-three figure.</p>
+            <p>There is a second failure point you never see. A "sent" tick only means the message reached the operator's SMS Centre (SMSC), which stores it and then tries to deliver it (<a href="https://en.wikipedia.org/wiki/GSM_03.40" target="_blank" rel="noopener noreferrer">GSM 03.40</a>). If the recipient's cell is just as congested, delivery fails and the SMSC retries on a timer, so some messages arrive minutes or hours late, and some expire. Turning on delivery reports separates the two cases.</p>
+            <p>I found no evidence of deliberate SMS filtering in AJK. Congestion on a 2G layer carrying a whole district's traffic is enough to explain what people describe.</p>
+          </section>
+
+          <section id="simplest" aria-labelledby="simplest-h">
+            <h2 id="simplest-h">First, the simplest explanation</h2>
+            <p>Before looking at clever bypasses, rule out the plain one. A phone needs no connection to record video. Someone can film in Rawalakot, drive past Kohala into normal Punjab coverage and upload there, and the clip still shows Rawalakot. Uploads that arrive hours after the event, often in batches, fit this pattern.</p>
+            <p>Live video is harder to explain that way. A live stream needs a steady upload connection for as long as it runs. A handset clinging to a weak signal from a tower 30 km away drops in and out, so a stream that holds for several minutes from inside a cut district points to a stronger setup. The next two sections cover the two that fit: a phone whose data leaves through a roaming tunnel, and a fixed antenna aimed at a cell outside the shutdown area.</p>
+          </section>
+
+          <section id="roaming" aria-labelledby="roaming-h">
+            <h2 id="roaming-h">Foreign SIMs and the roaming path</h2>
+            <p>A UK SIM in a phone in Rawalakot attaches to a Pakistani tower, but its data may never touch a Pakistani internet gateway. That is the whole trick, and it is why these SIMs matter during a shutdown.</p>
+            <p>They are easy to get. FIA's cybercrime wing says UK SIMs are popular in Pakistan because they come pre-activated and cheap, at Rs 500 to 2,000 each, ordered cash-on-delivery through TikTok, Instagram and Facebook; one 2025 crackdown seized 8,363 of them and led to 44 arrests (<a href="https://propakistani.pk/2025/02/14/fia-goes-after-illegal-international-sims-in-pakistan/" target="_blank" rel="noopener noreferrer">ProPakistani</a>). Sellers advertise them for WhatsApp, PayPal, Wise and TikTok Live verification. PayPal does not offer normal personal accounts to Pakistan residents, so a UK number becomes the key to a UK-looking account, and a commentary on ARY names giffgaff SIMs being used to open fake PayPal accounts (<a href="https://arynews.tv/sim-cards-used-for-crimes-in-pakistan" target="_blank" rel="noopener noreferrer">ARY News</a>).</p>
+            <p>The data path is the interesting part. International roaming usually runs in "home-routed" mode: the visited network (Jazz, Zong, SCOM or whichever tower the phone finds) only provides radio and a Serving Gateway. That gateway builds a GTP tunnel over the S8 interface, across the inter-operator IPX network, to the Packet Gateway of the UK operator (<a href="https://github.com/magma/grants/issues/23" target="_blank" rel="noopener noreferrer">3GPP architecture summary</a>). The phone gets a UK IP address and reaches the internet from the UK.</p>
+            <figure class="post-figure">
+              <img src="/images/blog/ajk-shutdown/home-routed-roaming.svg" width="760" height="470" loading="lazy" decoding="async" alt="Diagram of home-routed roaming. A UK SIM phone in Rawalakot connects to a local cell and the local Serving Gateway, which sends its data through a GTP tunnel across the IPX network to the UK operator's Packet Gateway and out to the public internet. Pakistani SIMs exit through the local Packet Gateway, where the block applies." />
+              <figcaption>A roaming phone's data tunnels to its home operator and never meets the local gateway.</figcaption>
+            </figure>
+            <p>Now map that onto the three levers. If the AJK shutdown sits at the local operators' own gateways (lever 3), roaming traffic bypasses it completely. If the cells are off or the MME refuses data in those tracking areas (levers 1 and 2), a roaming phone loses data like everyone else, because radio and mobility management are always local.</p>
+            <p>Operators elsewhere have shown they can close this path when they choose to. In October 2025, Russian operators began cutting data and SMS for foreign SIMs during their first 24 hours on the network while leaving voice calls alone (<a href="https://meduza.io/en/feature/2025/10/16/no-sim-city" target="_blank" rel="noopener noreferrer">Meduza</a>). From July 2026, roaming traffic there also started passing through DPI filtering (<a href="https://www.pravda.com.ua/eng/news/2026/07/12/8043664/" target="_blank" rel="noopener noreferrer">Ukrainska Pravda</a>). Both steps show that a visited network can single out roaming phones by their home network code and treat them differently.</p>
+            <p>I cannot confirm that roaming data worked in AJK. Reporting from July does show that videos were still being uploaded from Rawalakot while the internet there was blocked (<a href="https://www.dawn.com/news/2017932" target="_blank" rel="noopener noreferrer">Dawn</a>). The PTA clearly sees the roaming gap. Its draft International Roaming (Inbound) Regulations 2026 would require identity checks for foreign SIM and eSIM users, and comments closed on 10 November (<a href="https://propakistani.pk/2026/10/12/pta-to-regulate-foreign-sims/" target="_blank" rel="noopener noreferrer">ProPakistani</a>).</p>
+          </section>
+
+          <section id="antennas" aria-labelledby="antennas-h">
+            <h2 id="antennas-h">Antennas pointed at Murree</h2>
+            <p>The second workaround attacks levers 1 and 2 directly. A shutdown order lists cells, and cells in Punjab are not on the list. If you can reach a Murree tower from inside AJK, you are on an unrestricted cell.</p>
+            <p>Reports from the region describe the low-tech version. People climb the hills above Rawalakot until their phone picks up a few bars from outside the region (<a href="https://ur.io/blog/2026-08-28-02" target="_blank" rel="noopener noreferrer">URnetwork</a>). One AJK business owner told Al Jazeera his staff drive two hours out of town just to find a signal (<a href="https://www.aljazeera.com/features/2026/7/24/collapsed-roadblocks-internet-blackout-leave-pakistani-kashmir-in-limbo" target="_blank" rel="noopener noreferrer">Al Jazeera</a>). Travellers say the internet disappears the moment you cross the Kohala bridge into AJK (<a href="https://voicepk.net/2026/08/intermittent-internet-blackout-in-balochistan-kashmir-daily-life-severely-disrupted/" target="_blank" rel="noopener noreferrer">Voicepk</a>).</p>
+            <p>The high-gain antenna is the same idea, done properly. The distances are short: Murree to Rawalakot is about 34 km in a straight line, Murree to Bagh about 36 km, and Kotli Sattian to Pallandri in Sudhnoti about 18 km (my calculation from town coordinates). Murree's towers sit on a ridge above 2,000 m, looking east across the Jhelum valley at AJK's ridges. LTE is built to handle cells with a radius of up to 100 km, while plain GSM tops out near 35 km because of its timing advance limit (<a href="https://en.wikipedia.org/wiki/Timing_advance" target="_blank" rel="noopener noreferrer">Timing advance</a>). At these ranges, physics is not the problem.</p>
+            <figure class="post-figure">
+              <img src="/images/blog/ajk-shutdown/murree-line-of-sight.svg" width="760" height="420" loading="lazy" decoding="async" alt="Terrain cross-section. A Murree cell site on a ridge near 2,300 m in Punjab, the Jhelum river valley below, a local AJK cell marked data barred, and a rooftop mast on an AJK ridge with a directional antenna aimed back at Murree along a dashed line of sight of about 34 km." />
+              <figcaption>Schematic cross-section from the Murree ridge to an AJK rooftop. Not to scale.</figcaption>
+            </figure>
+            <p>The weak link is your own phone. Its internal antenna is small and its transmit power is capped, so a distant tower may be faintly audible to you while it cannot hear you back. A directional antenna on a mast fixes both directions at once: it concentrates the phone's or router's signal toward Murree and collects more of the tower's signal in return, while ignoring the dead local cells behind it. Connected to a 4G router, one rooftop antenna can then share that link over Wi-Fi with a whole house or a street.</p>
+            <p>The state's only counter is to widen the cut, and that hurts Pakistan's own side of the river. In June, Murree's internet stayed completely suspended for a week (<a href="https://www.techjuice.pk/traders-urge-internet-restoration-as-muzaffarabad-reopens/" target="_blank" rel="noopener noreferrer">TechJuice</a>). During the 2025 AJK shutdown, users in Kotli Sattian and nearby villages in Murree district lost internet and cellular service too (<a href="https://pakvoices.pk/internet-and-mobile-shutdown-in-azad-kashmir-affecting-users-in-murree-region-as-well/" target="_blank" rel="noopener noreferrer">PakVoices</a>). Every border cell added to the order cuts off tourists and Punjab residents. Every cell left off leaves a door open.</p>
+          </section>
+
+          <section id="dsl" aria-labelledby="dsl-h">
+            <h2 id="dsl-h">Approved DSL lines and satellite</h2>
+            <p>The restoration plan created a gap of its own. While Rawalakot and Sudhnoti stayed fully cut, DSL was kept on at a few named sites: CMH Rawalakot, MTBC Hospital Abbaspur, the Assistant Commissioner's office in Abbaspur and a local billing company (<a href="https://propakistani.pk/2026/09/14/internet-starts-recovering-in-more-areas-across-azad-kashmir/" target="_blank" rel="noopener noreferrer">ProPakistani</a>). In Bagh, Dhirkot and parts of Kotli, DSL came back only for banks and schools, and institutions had to sign undertakings that their connections would not be used against public order (<a href="https://azaaddigital.com/new-pm-iftikhar-gillani-orders-restoration-of-internet-across-ajk/" target="_blank" rel="noopener noreferrer">Azaad Digital</a>).</p>
+            <p>In security terms this is an allow-list enforced per connection. The operator controls the line up to the router and sees nothing behind it. A Wi-Fi password that leaves the building, a laptop running a hotspot, or a phone joining the network from the car park all stretch one approved line to people who are not on the list. The signed undertaking only bites if someone audits the traffic afterwards.</p>
+            <p>Satellite internet plays no part here. Starlink has no operating licence in Pakistan: the government put its approval on hold in February 2026, citing monitoring gaps and data security (<a href="https://tribune.com.pk/story/2591356/pakistan-puts-starlink-approval-on-hold" target="_blank" rel="noopener noreferrer">Express Tribune</a>), and in September the PTA said no Starlink licence application was pending before it (<a href="https://propakistani.pk/2026/09/17/starlink-clarifies-status-of-4-requirements-for-pakistan-launch/" target="_blank" rel="noopener noreferrer">ProPakistani</a>).</p>
+          </section>
+
+          <section id="logs" aria-labelledby="logs-h">
+            <h2 id="logs-h">Does the state really have no logs?</h2>
+            <p>A common claim is that foreign SIMs leave Pakistani authorities with no logs. I think that overstates it. They leave the authorities with no name and no content, which is a different problem.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">What the Pakistani network still sees for a roaming UK SIM</th><th scope="col">What it does not get</th></tr></thead>
+                <tbody>
+                  <tr><td>The IMSI and its home operator, from the attach and authentication exchange</td><td>A CNIC or biometric record tied to that IMSI</td></tr>
+                  <tr><td>The handset's IMEI</td><td>The account behind the UK IP address, which only the UK operator can map</td></tr>
+                  <tr><td>Cell IDs and location updates, so where the phone sits and moves</td><td>The content, since nearly all app traffic is TLS-encrypted</td></tr>
+                  <tr><td>Call and SMS records, plus data volumes billed back to the UK operator</td><td>A domestic filter in the path, because the traffic leaves Pakistan inside a GTP tunnel</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The user plane of a home-routed session still passes through the visited operator's Serving Gateway, so the metadata is there to collect. The PTA itself names the real gap: roaming users face no local identity check, which makes fraud on those connections hard to trace (<a href="https://propakistani.pk/2026/10/12/pta-to-regulate-foreign-sims/" target="_blank" rel="noopener noreferrer">ProPakistani</a>). Without data-sharing agreements with foreign regulators, tracing who bought a foreign SIM is slow and often fails (<a href="https://www.dailymirror.lk/print/international/Foreign-SIM-cards-in-Pakistan-raise-security-and-regulatory-concerns/107-303272" target="_blank" rel="noopener noreferrer">Daily Mirror</a>).</p>
+            <p>The antenna route is the opposite case. That phone is an ordinary biometric-registered Pakistani SIM sitting on a Murree cell. The operator logs it like any other subscriber, and the timing advance on an LTE connection is fine-grained enough to show that the phone is far from the tower, which on a Murree cell facing east means across the river. A rooftop antenna buys connectivity. It buys very little anonymity.</p>
+          </section>
+
+          <section id="close" aria-labelledby="close-h">
+            <h2 id="close-h">How an operator could close each gap</h2>
+            <p>Every gap in this post has a technical fix. Each fix also cuts off people the order was never meant to reach.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Gap</th><th scope="col">How it could be closed</th><th scope="col">Side effect</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Roaming tunnel past the local PGW</th><td>Bar data at the cell or MME for the area, or filter inbound roamers by home network code</td><td>Visitors with foreign SIMs lose data too</td></tr>
+                  <tr><th scope="row">Antennas aimed at Murree</th><td>Add the east-facing Murree and Kotli Sattian sectors to the order; flag data sessions with unusually long timing advance</td><td>Punjab residents and tourists lose service, as Murree did for a week in June</td></tr>
+                  <tr><th scope="row">Approved DSL lines</th><td>Device limits, Wi-Fi controls at each site, traffic audits</td><td>Extra work for hospitals and banks that need the line</td></tr>
+                  <tr><th scope="row">SMS congestion</th><td>Add 2G signalling capacity or allow 4G voice back while data stays barred</td><td>None for the shutdown itself; it only improves calls and SMS</td></tr>
+                  <tr><th scope="row">Offline recording, uploaded elsewhere</th><td>No network-level fix</td><td>None</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="limits" aria-labelledby="limits-h">
+            <h2 id="limits-h">What I could not verify</h2>
+            <p>Three pieces of this rest on inference. I do not know which lever the operators used in AJK, I could not confirm that roaming data worked there, and the SMS failure rates come from user reports. A proper test would take a phone in Rawalakot running a radio logger, to see whether it camps on 2G or whether 4G cells are up and the core refuses the data bearer. That one observation would settle most of the open questions.</p>
+            <p>A legal note for readers in Pakistan: the PTA says buying or selling foreign SIM cards inside the country is illegal and punishable (<a href="https://propakistani.pk/2026/06/01/buying-or-selling-foreign-sim-cards-can-land-you-in-jail-with-massive-fines/" target="_blank" rel="noopener noreferrer">ProPakistani</a>). I explain these methods because defenders and policymakers need to understand them. I am not recommending them.</p>
+            <p>For anyone in security, the lesson carries beyond Kashmir. A shutdown is an access-control policy enforced at a handful of chokepoints. The cell boundary and the roaming tunnel are two places where that policy and the real network topology disagree, and people inside the blackout found both of them.</p>
+          </section>
+
+          <section id="sources" aria-labelledby="sources-h" class="post-sources">
+            <h2 id="sources-h">Sources</h2>
+            <ul>
+              <li><a href="https://www.aljazeera.com/features/2026/7/24/collapsed-roadblocks-internet-blackout-leave-pakistani-kashmir-in-limbo" target="_blank" rel="noopener noreferrer">Al Jazeera: Roadblocks, internet blackout leave Pakistani Kashmir in limbo</a> (24 Jul 2026)</li>
+              <li><a href="https://arynews.tv/ajk-moves-to-restore-internet-services-31-august-2026" target="_blank" rel="noopener noreferrer">ARY News: AJK moves to restore internet services</a> (31 Aug 2026)</li>
+              <li><a href="https://www.dawn.com/news/2017932" target="_blank" rel="noopener noreferrer">Dawn: Internet partially restored in Mirpur after 48 days</a> (24 Jul 2026)</li>
+              <li><a href="https://www.dawn.com/news/2026476/ajk-govt-announces-phased-restoration-of-internet-services" target="_blank" rel="noopener noreferrer">Dawn: AJK govt announces phased restoration</a></li>
+              <li><a href="https://tribune.com.pk/story/2629094/broadband-internet-restored-across-ajk-after-99-day-suspension" target="_blank" rel="noopener noreferrer">Express Tribune: Broadband restored across AJK after 99 days</a></li>
+              <li><a href="https://en.dailypakistan.com.pk/19-Oct-2026/muzaffarabad-parts-of-azad-kashmir-gets-mobile-internet-back-after-130-day-shutdown" target="_blank" rel="noopener noreferrer">Daily Pakistan: Muzaffarabad gets mobile internet back</a> (19 Oct 2026)</li>
+              <li><a href="https://propakistani.pk/2026/09/14/internet-starts-recovering-in-more-areas-across-azad-kashmir/" target="_blank" rel="noopener noreferrer">ProPakistani: Internet recovering in more areas of AJK</a> (14 Sep 2026)</li>
+              <li><a href="https://azaaddigital.com/new-pm-iftikhar-gillani-orders-restoration-of-internet-across-ajk/" target="_blank" rel="noopener noreferrer">Azaad Digital: Phased, conditional restoration across AJK</a></li>
+              <li><a href="https://opiniojuris.org/2026/09/15/a-digital-architecture-of-disruption-and-silence-the-internet-shutdown-in-pakistan-administered-kashmir/" target="_blank" rel="noopener noreferrer">Opinio Juris: Legal process behind the AJK shutdown</a> (15 Sep 2026)</li>
+              <li><a href="https://ur.io/blog/2026-08-28-02" target="_blank" rel="noopener noreferrer">URnetwork: AJK connectivity measurements</a> (28 Aug 2026)</li>
+              <li><a href="https://voicepk.net/2026/08/intermittent-internet-blackout-in-balochistan-kashmir-daily-life-severely-disrupted/" target="_blank" rel="noopener noreferrer">Voicepk: Intermittent internet blackout report</a> (Aug 2026)</li>
+              <li><a href="https://www.techjuice.pk/traders-urge-internet-restoration-as-muzaffarabad-reopens/" target="_blank" rel="noopener noreferrer">TechJuice: Traders urge internet restoration in Muzaffarabad</a></li>
+              <li><a href="https://pakvoices.pk/internet-and-mobile-shutdown-in-azad-kashmir-affecting-users-in-murree-region-as-well/" target="_blank" rel="noopener noreferrer">PakVoices: AJK shutdown affecting users in Murree region</a></li>
+              <li><a href="https://propakistani.pk/2026/10/12/pta-to-regulate-foreign-sims/" target="_blank" rel="noopener noreferrer">ProPakistani: PTA to regulate foreign SIMs</a> (12 Oct 2026)</li>
+              <li><a href="https://propakistani.pk/2026/06/01/buying-or-selling-foreign-sim-cards-can-land-you-in-jail-with-massive-fines/" target="_blank" rel="noopener noreferrer">ProPakistani: Buying or selling foreign SIMs is punishable</a> (1 Jun 2026)</li>
+              <li><a href="https://propakistani.pk/2025/02/14/fia-goes-after-illegal-international-sims-in-pakistan/" target="_blank" rel="noopener noreferrer">ProPakistani: FIA goes after illegal international SIMs</a> (14 Feb 2025)</li>
+              <li><a href="https://arynews.tv/sim-cards-used-for-crimes-in-pakistan" target="_blank" rel="noopener noreferrer">ARY News: Foreign SIM misuse in Pakistan</a> (18 Feb 2025)</li>
+              <li><a href="https://www.dailymirror.lk/print/international/Foreign-SIM-cards-in-Pakistan-raise-security-and-regulatory-concerns/107-303272" target="_blank" rel="noopener noreferrer">Daily Mirror: Foreign SIM cards in Pakistan raise regulatory concerns</a></li>
+              <li><a href="https://tribune.com.pk/story/2591356/pakistan-puts-starlink-approval-on-hold" target="_blank" rel="noopener noreferrer">Express Tribune: Pakistan puts Starlink approval on hold</a> (8 Feb 2026)</li>
+              <li><a href="https://propakistani.pk/2026/09/17/starlink-clarifies-status-of-4-requirements-for-pakistan-launch/" target="_blank" rel="noopener noreferrer">ProPakistani: Starlink clarifies its Pakistan launch requirements</a> (17 Sep 2026)</li>
+              <li><a href="https://meduza.io/en/feature/2025/10/16/no-sim-city" target="_blank" rel="noopener noreferrer">Meduza: Foreign SIM data restrictions in Russia</a> (16 Oct 2025)</li>
+              <li><a href="https://www.pravda.com.ua/eng/news/2026/07/12/8043664/" target="_blank" rel="noopener noreferrer">Ukrainska Pravda: Roaming traffic filtering in Russia</a> (12 Jul 2026)</li>
+              <li><a href="https://www.gsma.com/newsroom/wp-content/uploads/IR.88-v25.0-7.pdf" target="_blank" rel="noopener noreferrer">GSMA IR.88: LTE and EPC roaming guidelines</a></li>
+              <li><a href="https://github.com/magma/grants/issues/23" target="_blank" rel="noopener noreferrer">Magma: 3GPP roaming interfaces S6a and S8</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/SMS" target="_blank" rel="noopener noreferrer">Wikipedia: SMS</a> and <a href="https://en.wikipedia.org/wiki/GSM_03.40" target="_blank" rel="noopener noreferrer">GSM 03.40</a></li>
+              <li><a href="https://www.slideshare.net/slideshow/gsm-channel-concept-and-sdcch/15437385" target="_blank" rel="noopener noreferrer">SDCCH channel concepts and congestion</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Timing_advance" target="_blank" rel="noopener noreferrer">Wikipedia: Timing advance</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="post-footer">
+          <div class="post-author">
+            <p class="section-eyebrow">Written by</p>
+            <p class="post-author-name">Saim Zaib<span>.</span></p>
+            <p>Cybersecurity researcher and DevOps &amp; Cloud Engineer in Islamabad, studying BS Cyber Security at FAST-NUCES.</p>
+            <div class="section-links">
+              <a href="https://github.com/saimcyber" target="_blank" rel="noopener noreferrer me">GitHub</a>
+              <a href="https://linkedin.com/in/saimzaib" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+              <a href="mailto:saimzaib.official@gmail.com">Email</a>
+            </div>
+          </div>
+          <a class="post-back" href="/blog">← All posts</a>
+        </footer>
+      </article>
+    </main>
+    <script type="module" src="/src/blog/main.ts"></script>
+  </body>
+</html>

@@ -9,6 +9,13 @@ export default defineConfig({
   build: {
     target: "es2020",
     rollupOptions: {
+      // The blog is plain static HTML pages built alongside the portfolio, so
+      // posts are fully in the initial HTML and never load the 3D bundle.
+      input: {
+        main: "index.html",
+        blog: "blog/index.html",
+        "blog-calls-on-data-off": "blog/calls-on-data-off-ajk-mobile-data-shutdown/index.html",
+      },
       output: {
         /**
          * The lazy 3D bundle used to be one ~950KB chunk, so a patch bump to

@@ -102,6 +102,26 @@ adding an entry to a stage's `tools` array and, if it needs a new glyph, a
 matching line in the `ICONS` map. A key with no glyph falls back to a dot
 rather than throwing, so content edits can't white-screen the section.
 
+### Blog
+
+The blog lives outside the React app as plain prerendered HTML, so posts are
+fully in the first response and never load the 3D bundle.
+
+| Path | What it is |
+|---|---|
+| `blog/index.html` | The `/blog` listing page |
+| `blog/<slug>/index.html` | One post per folder, served at `/blog/<slug>` |
+| `src/blog/main.ts`, `src/blog/blog.css` | Shared fonts, styles and the reading-progress bar |
+| `scripts/blog/ajk-diagrams.jsx` | Source for the post's diagrams |
+| `public/images/blog/` | Rendered diagrams and social preview images |
+| `public/blog/feed.xml` | RSS feed |
+
+To add a post: copy a post folder, edit its HTML (title, description, canonical,
+Open Graph, `BlogPosting` JSON-LD), add it to `rollupOptions.input` in
+`vite.config.ts`, list it in `blog/index.html`, `public/sitemap.xml`,
+`public/blog/feed.xml` and the page list in `scripts/check-seo.mjs`.
+`npm run blog:diagrams` re-renders the diagrams and the 1200x630 preview card.
+
 ---
 
 ## Things to know
