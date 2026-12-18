@@ -1,7 +1,5 @@
 /*
- * Portfolio sections. Layout follows Taste Skill's "edition" opening: the
- * headline across the top, the current project large, earlier work beside
- * it. Colour comes only from the tokens in index.css.
+ * Portfolio sections. Colour comes only from the tokens in index.css.
  */
 
 .page > section { padding: clamp(3.25rem, 5.5vw, 5.5rem) var(--pad); max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; }
@@ -11,37 +9,25 @@
 .lede { font-size: clamp(1.15rem, 1.55vw, 1.45rem); line-height: 1.42; color: var(--muted); max-width: 44ch; margin-top: 1rem !important; }
 
 /* ------------------------------------------------------------- hero */
+/* The name leads; one paragraph and two actions; a Palisade release run
+   beside it is the only visual. */
 .page > .hero {
-  display: grid;
-  min-block-size: min(100svh, 62vw);
-  padding-top: clamp(6.5rem, 10vw, 8.5rem);
-  gap: clamp(.9rem, 1.7vw, 2rem);
-  align-items: center;
-  grid-template-columns: 2.5fr 4fr 3fr;
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas:
-    "title title title"
-    "context work other"
-    "links work other";
+  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center;
+  min-block-size: min(100svh, 56vw);
+  padding-top: clamp(7rem, 11vw, 9.5rem); padding-bottom: clamp(3rem, 6vw, 5.5rem);
 }
-.hero-title {
-  grid-area: title; margin: 0; max-width: 16ch;
-  font-size: clamp(2.4rem, 6.6vw, 7.6rem); font-weight: 520; line-height: .99; letter-spacing: -0.024em;
-  text-wrap: balance;
-}
-.hero-name { display: block; font-size: max(1.05rem, .2em); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: .35em; color: var(--muted); }
-.hero-context { grid-area: context; align-self: start; font-size: clamp(1.08rem, 1.45vw, 1.6rem); line-height: 1.4; color: var(--muted); max-width: 30ch; }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.6rem !important; font-size: 1.0625rem; color: var(--ink); }
-.hero-links { grid-area: links; align-self: end; list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; font-size: 1rem; }
-.hero-links a { color: var(--ink); overflow-wrap: anywhere; }
-.hero-links a:hover { color: var(--accent); }
-.hero-work { grid-area: work; align-self: end; margin: 0; min-width: 0; }
-.hero-work figcaption { margin-top: .75rem; font-size: .95rem; color: var(--muted); text-align: right; }
-.hero-work figcaption strong { color: var(--ink); font-weight: 600; }
-.hero-other { grid-area: other; align-self: end; list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; min-width: 0; }
-.hero-past { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: .9rem; padding: .55rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s; }
-.hero-past:hover { border-color: var(--accent); }
-.hero-past span { font-weight: 560; overflow-wrap: anywhere; }
+.hero-title { margin: 0 0 1.4rem; font-size: clamp(3rem, 7.6vw, 8.4rem); font-weight: 520; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.hero-role { display: block; margin-top: .45em; font-size: max(1.2rem, .24em); font-weight: 520; line-height: 1.25; letter-spacing: -0.012em; color: var(--accent); max-width: 26ch; }
+.hero-text { font-size: clamp(1.08rem, 1.35vw, 1.4rem); line-height: 1.45; color: var(--muted); max-width: 40ch; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.8rem !important; font-size: 1.0625rem; color: var(--ink); }
+.hero-run { margin: 0; background: var(--invert); color: var(--invert-ink); border-radius: 16px; padding: clamp(1.25rem, 2.4vw, 2rem); min-width: 0; }
+.hero-run figcaption { color: var(--invert-muted); font-size: .95rem; padding-bottom: 1rem; border-bottom: 1px solid var(--invert-line); }
+.hero-run ol { list-style: none; margin: 0; padding: 0; }
+.hero-run li { display: grid; grid-template-columns: 1.4rem minmax(0, 8.5rem) minmax(0, 1fr); align-items: baseline; gap: .6rem; padding: .85rem 0; border-bottom: 1px solid var(--invert-line); font-size: 1.02rem; }
+.hero-run li:last-child { border-bottom: 0; padding-bottom: 0; }
+.hero-run-mark { color: #8fd19e; font-weight: 700; }
+.hero-run-step { font-weight: 600; }
+.hero-run-result { color: var(--invert-muted); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9rem; }
 
 /* ---------------------------------------------------------- diagrams */
 .diag { width: 100%; height: auto; display: block; }
@@ -140,18 +126,8 @@
   .cert-rows .text-link { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 760px) {
-  .page > .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "title" "context" "work" "other" "links";
-    min-block-size: auto;
-    padding-top: 8.75rem;
-  }
-  .hero-title { font-size: clamp(2.1rem, 10.5vw, 4rem); max-width: none; }
-  .hero-work figcaption { text-align: left; }
-  .hero-other { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-  .hero-past { grid-template-columns: 1fr; gap: .4rem; font-size: .9rem; }
-  .hero-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  .page > .hero { grid-template-columns: minmax(0, 1fr); padding-top: 8.75rem; min-block-size: auto; }
+  .hero-title { font-size: clamp(3rem, 15vw, 5rem); }
 }
 @media (max-width: 520px) {
   .page > .facts { grid-template-columns: 1fr; }
@@ -163,6 +139,6 @@
   .project-meta { grid-column: 1; }
   .pr-list a { grid-template-columns: 1fr; }
   .pr-state { grid-column: 1; }
-  .hero-other { grid-template-columns: 1fr; }
-  .hero-past { grid-template-columns: 72px minmax(0, 1fr); }
+  .hero-run li { grid-template-columns: 1.4rem minmax(0, 1fr); gap: .15rem .6rem; }
+  .hero-run-result { grid-column: 2; }
 }

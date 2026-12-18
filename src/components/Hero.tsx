@@ -1,58 +1,54 @@
-import { heroText, personal, projects } from "../data/content";
-import { MiniDiagram, PalisadeDiagram } from "./Diagrams";
+import { heroText, personal } from "../data/content";
 
 /**
- * Opening. An "edition" layout: the headline across the top, the current
- * project large in the middle, earlier projects lined up beside it, and the
- * direct contact links at the foot of the left column.
+ * Opening: the name leads, with the role and headline under it, and a
+ * Palisade release run beside it as the one visual. Contact links live in the
+ * nav and the contact section, not here.
  *
  * The id stays `landingDiv`: the blog's static nav, the navbar's active
  * state and the skip link all point at it.
  */
-const Hero = () => {
-  const earlier = projects.filter((p) => p.slug !== "palisade").slice(0, 3);
-  return (
-    <section className="hero" id="landingDiv" aria-label="Introduction">
-      <h1 className="hero-title" data-intro>
-        <span className="hero-name">{personal.fullName}</span>
-        Secure pipelines, from commit to cluster.
+
+/** The role is already in the heading, so the paragraph starts with the place. */
+const text = heroText.replace(/^DevSecOps engineer in /, "Based in ");
+
+/** Palisade's release gate, step by step (see the Palisade repository). */
+const run = [
+  ["commit", "pushed to main"],
+  ["Trivy gate", "0 critical CVEs"],
+  ["cosign + SBOM", "image signed"],
+  ["Argo CD", "synced to k3d"],
+  ["Kyverno", "signature verified"],
+];
+
+const Hero = () => (
+  <section className="hero" id="landingDiv" aria-label="Introduction">
+    <div className="hero-copy" data-intro>
+      <h1 className="hero-title">
+        {personal.fullName}
+        <span className="hero-role">{personal.role}. Secure pipelines, from commit to cluster.</span>
       </h1>
-
-      <div className="hero-context" data-intro>
-        <p>{heroText}</p>
-        <p className="hero-cta">
-          <a className="button" href="#work">See the work</a>
-          <a className="text-link" href={personal.resume} target="_blank" rel="noopener">
-            Download resume
-          </a>
-        </p>
-      </div>
-
-      <ul className="hero-links" aria-label="Elsewhere" data-intro>
-        <li><a href={personal.github} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href={personal.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href={`mailto:${personal.email}`}>{personal.email}</a></li>
-      </ul>
-
-      <figure className="hero-work" data-intro>
-        <PalisadeDiagram />
-        <figcaption>
-          <strong>Palisade</strong> · self-hosted LLM platform · {projects[0].period}
-        </figcaption>
-      </figure>
-
-      <ul className="hero-other" aria-label="Earlier projects" data-intro>
-        {earlier.map((p) => (
-          <li key={p.slug}>
-            <a href={`#project-${p.slug}`} className="hero-past">
-              <MiniDiagram slug={p.slug} />
-              <span>{p.name.replace(" Pipeline", "")}</span>
-            </a>
+      <p className="hero-text">{text}</p>
+      <p className="hero-cta">
+        <a className="button" href="#work">See the work</a>
+        <a className="text-link" href={personal.resume} target="_blank" rel="noopener">
+          Download resume
+        </a>
+      </p>
+    </div>
+    <figure className="hero-run" data-intro>
+      <figcaption>Palisade release, every image</figcaption>
+      <ol>
+        {run.map(([step, result]) => (
+          <li key={step}>
+            <span className="hero-run-mark" aria-hidden="true">✓</span>
+            <span className="hero-run-step">{step}</span>
+            <span className="hero-run-result">{result}</span>
           </li>
         ))}
-      </ul>
-    </section>
-  );
-};
+      </ol>
+    </figure>
+  </section>
+);
 
 export default Hero;
