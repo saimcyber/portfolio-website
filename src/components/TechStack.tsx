@@ -73,47 +73,35 @@ function ToolIcon({ icon }: { icon: string }) {
 const TechStack = () => {
   return (
     <section className="techstack" id="stack" aria-labelledby="stack-heading">
-      <div className="stack-inner">
-        <header className="stack-head" data-reveal>
-          <p className="stack-eyebrow">04 / My Stack</p>
-          <h2 className="stack-title" id="stack-heading">
-            Commit to production, <span>one pipeline.</span>
-          </h2>
-        </header>
-
-        <ol className="stack-flow">
-          {stackStages.map((stage, i) => (
-            <li className="stack-stage" key={stage.name}>
-              <div className="stack-stage-head">
-                <span className="stack-index">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{stage.name}</h3>
-                <p>{stage.summary}</p>
-              </div>
-              <ul className="stack-tools">
-                {stage.tools.map((tool) => (
-                  <li className="stack-tool" key={tool.name}>
-                    <ToolIcon icon={tool.icon} />
-                    <span>{tool.name}</span>
-                  </li>
-                ))}
-              </ul>
+      <h2 className="stack-title" id="stack-heading" data-reveal>
+        The tools, in the order code meets them
+      </h2>
+      <ol className="stack-flow">
+        {stackStages.map((stage) => (
+          <li className="stack-stage" key={stage.name} data-reveal>
+            <h3>{stage.name}</h3>
+            <p>{stage.summary}</p>
+            <ul className="stack-tools">
+              {stage.tools.map((tool) => (
+                <li className="stack-tool" key={tool.name}>
+                  <ToolIcon icon={tool.icon} />
+                  <span>{tool.name}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <div className="stack-foundation" data-reveal>
+        <span className="stack-foundation-label">Runs on</span>
+        <ul>
+          {stackFoundation.map((tool) => (
+            <li className="stack-chip" key={tool.name}>
+              <ToolIcon icon={tool.icon} />
+              <span>{tool.name}</span>
             </li>
           ))}
-        </ol>
-
-        <div className="stack-foundation">
-          <span className="stack-foundation-label">Runs on</span>
-          <ul>
-            {stackFoundation.map((tool) => (
-              <li className="stack-chip" key={tool.name}>
-                <ToolIcon icon={tool.icon} />
-                <span>{tool.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </div>
     </section>
   );

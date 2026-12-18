@@ -15,7 +15,7 @@ function pad(s: string, n: number) {
   return s.length >= n ? s : s + " ".repeat(n - s.length);
 }
 
-/** Renders the live hero cluster as a kubectl-style table. */
+/** Renders the simulated cluster (Cluster/clusterStore) as a kubectl-style table. */
 function kubectlNodes(): Line[] {
   const rows = snapshot();
   const out: Line[] = [
@@ -115,7 +115,7 @@ const HELP: Line[] = [
   { text: "projects     things I've built" },
   { text: "resume       open my CV (PDF)" },
   { text: "contact      how to reach me" },
-  { text: "kubectl      get nodes | get pods  (live from the hero scene)" },
+  { text: "kubectl      get nodes | get pods  (a simulated cluster)" },
   { text: "recon        what this site already knows about you" },
   { text: "clear        clear the screen" },
   { text: "exit         close this shell" },
@@ -156,8 +156,9 @@ const Terminal = () => {
         case "whoami":
           push([
             { text: `${personal.fullName}`, kind: "ok" },
-            { text: "DevOps and Cloud Engineer. Kubernetes, Terraform, CI/CD." },
-            { text: "Cyber Security undergrad at FAST NUCES, Islamabad." },
+            { text: `${personal.role}. Kubernetes, Terraform, signed CI/CD.` },
+            { text: "DevOps Engineer Intern at Space Hosting (Italy, remote)." },
+            { text: "BS Cyber Security at FAST-NUCES, Islamabad." },
           ]);
           break;
         case "skills":

@@ -1,86 +1,28 @@
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { MdCopyright, MdMail, MdArrowOutward } from "react-icons/md";
 import { personal } from "../data/content";
 import "./styles/Contact.css";
 
-const Contact = () => {
-  return (
-    <div className="contact-section" id="contact">
-      <div className="contact-inner" data-reveal>
-        <p className="contact-eyebrow">Get in touch</p>
-        <h2 className="contact-title">Let's build something secure.</h2>
-
-        <a
-          className="contact-email"
-          href={`mailto:${personal.email}`}
-          data-cursor="disable"
-        >
-          {personal.email}
-        </a>
-
-        <div className="contact-meta">
-          <span>{personal.location}</span>
-          <span className="contact-dot" aria-hidden="true">
-            &middot;
-          </span>
-          <a href={`tel:${personal.phoneHref}`} data-cursor="disable">
-            {personal.phone}
-          </a>
-          <a
-            className="contact-resume-btn"
-            href={personal.resume}
-            target="_blank"
-            rel="noopener"
-            data-cursor="disable"
-          >
-            Resume <MdArrowOutward />
-          </a>
-        </div>
-
-        <div className="contact-icons">
-          <a
-            className="contact-icon-btn"
-            href={personal.github}
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub"
-            data-cursor="disable"
-          >
-            <FaGithub />
-          </a>
-          <a
-            className="contact-icon-btn"
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener"
-            aria-label="LinkedIn"
-            data-cursor="disable"
-          >
-            <FaLinkedinIn />
-          </a>
-          <a
-            className="contact-icon-btn"
-            href={`mailto:${personal.email}`}
-            aria-label="Email"
-            data-cursor="disable"
-          >
-            <MdMail />
-          </a>
-        </div>
-
-        <div className="contact-bottom">
-          <p>
-            <MdCopyright aria-hidden="true" /> {new Date().getFullYear()} {personal.fullName}
-            <span className="contact-bottom-dot" aria-hidden="true">
-              &middot;
-            </span>
-            Designed &amp; developed by{" "}
-            <span className="contact-bottom-name">{personal.fullName}</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-};
+const Contact = () => (
+  <section className="contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" data-reveal>Hiring for DevOps, cloud or security?</h2>
+    <p className="contact-lede" data-reveal>
+      Email is the fastest way to reach me.
+    </p>
+    <p className="contact-actions" data-reveal>
+      <a className="button" href={`mailto:${personal.email}`}>Email me</a>
+      <a className="text-link" href={personal.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a className="text-link" href={personal.github} target="_blank" rel="noopener">GitHub</a>
+      <a className="text-link" href={personal.resume} target="_blank" rel="noopener">Resume (PDF)</a>
+    </p>
+    <ul className="contact-details" data-reveal>
+      <li><span>Email</span><a href={`mailto:${personal.email}`}>{personal.email}</a></li>
+      <li><span>Phone</span><a href={`tel:${personal.phoneHref}`}>{personal.phone}</a></li>
+      <li><span>Based in</span>{personal.location}</li>
+    </ul>
+    <footer className="site-foot">
+      <p>© {new Date().getFullYear()} {personal.fullName}. Designed and built by me. Type <kbd>~</kbd> for a shell.</p>
+      <p><a href="/blog">Blog</a> · <a href="/blog/feed.xml">RSS</a></p>
+    </footer>
+  </section>
+);
 
 export default Contact;

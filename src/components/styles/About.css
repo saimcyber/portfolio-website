@@ -1,8 +1,0 @@
-.about-section { display: grid; grid-template-columns: 1fr 2fr; gap: 70px; padding: 135px 0; margin: auto; }
-.about-section > .section-eyebrow { padding-top: 10px; }
-.about-me { min-width: 0; }
-.about-me h2 { margin: 0 0 24px; font-size: 16px; font-weight: 500; color: var(--accentColor); }
-.about-me .para { font-size: clamp(26px, 2.7vw, 42px); line-height: 1.45; letter-spacing: -.04em; margin: 0; font-weight: 450; }
-.about-word { display: inline; }
-.about-me .section-links { margin-top: 40px; font-size: 12px; gap: 28px; }
-@media (max-width: 900px) { .about-section { grid-template-columns: 1fr; gap: 28px; padding: 85px 0; } .about-me .para { font-size: clamp(23px, 4.4vw, 34px); } }

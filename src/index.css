@@ -1,25 +1,71 @@
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); }
-:root { font-family: "Geist", sans-serif; color: #eae5ec; background: #0b080c; color-scheme: dark; font-synthesis: none; font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.5; --accentColor: #c2a4ff; --backgroundColor: #0b080c; --vh: 100svh; --cWidth: calc(100% - 48px); --cMaxWidth: 1440px; }
+/* Instrument Sans, variable 400–700, Latin. OFL: /fonts/OFL.txt */
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/instrument-sans-latin-var.woff2") format("woff2"); }
+
+/*
+ * "Cable" palette: a soft grey-green ground, green-black ink and a forest
+ * green accent, with one dark green band (--invert) for contrast. Every
+ * colour on the site, the blog included, comes from these tokens.
+ * --accentColor and --backgroundColor are kept as aliases for older rules.
+ */
+:root {
+  --paper: #f1f2ec;
+  --surface: #fbfbf7;
+  --ink: #18211b;
+  --muted: #545e57;
+  --line: #d6dbcf;
+  --accent: #2c6a3d;
+  --accent-strong: #22542f;
+  --accent-soft: #dbe8da;
+  --on-accent: #ffffff;
+  --invert: #1c2820;
+  --invert-ink: #eef1e8;
+  --invert-muted: #a9b5aa;
+  --invert-line: #3a4a3e;
+  --warn: #9a4a12;
+  --accentColor: var(--accent);
+  --backgroundColor: var(--paper);
+  --pad: clamp(1.25rem, 3.8vw, 6rem);
+  --max: 1320px;
+  --vh: 100svh;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; overflow-x: clip; }
+body { margin: 0; min-width: 320px; overflow-x: clip; font-size: 1.0625rem; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: inherit; text-decoration: none; }
-a:hover { color: var(--accentColor); }
 h1, h2, h3, h4, h5, h6 { font-family: inherit; }
-img { max-width: 100%; }
-::selection { background: #c2a4ff; color: #170d20; }
-:focus-visible { outline: 2px solid #c2a4ff; outline-offset: 5px; }
-[id] { scroll-margin-top: 125px; }
+img { max-width: 100%; height: auto; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+[id] { scroll-margin-top: 90px; }
+@media (max-width: 900px) { [id] { scroll-margin-top: 130px; } }
 .main-body, .container-main { width: 100%; position: relative; }
-.section-divider { width: min(1200px, calc(100% - 128px)); height: 1px; margin: 0 auto; background: linear-gradient(90deg, transparent, #c2a4ff38 10%, #c2a4ff38 90%, transparent); }
-.section-eyebrow { font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: 2px; color: #b9aecb; margin: 0; }
-.section-links { display: flex; flex-wrap: wrap; gap: 18px 24px; }
-.section-links a { border-bottom: 1px solid #c2a4ff40; padding-bottom: 8px; transition: border-color .25s; }
-.section-links a:hover { border-color: var(--accentColor); }
-.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-200%); z-index: 10001; border-radius: 6px; background: #c2a4ff; color: #17101e; padding: 12px; }
+.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-200%); z-index: 10001; border-radius: 6px; background: var(--ink); color: var(--paper); padding: 12px 16px; }
 .skip-link:focus { transform: none; }
-@media (max-width: 900px) { .section-divider { width: calc(100% - 48px); } }
+.section-eyebrow { font-size: .9rem; color: var(--muted); margin: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Shared controls. One filled button style, one text-link style. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: .75rem 1.35rem; border-radius: .5rem;
+  background: var(--accent); color: var(--on-accent);
+  font-weight: 590; line-height: 1.2; transition: background-color .2s;
+}
+.button:hover { background: var(--accent-strong); color: var(--on-accent); }
+.text-link {
+  color: var(--accent); font-weight: 560;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+}
+.text-link:hover { text-decoration-thickness: 2px; }

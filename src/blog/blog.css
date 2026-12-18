@@ -1,6 +1,6 @@
 /*
  * Blog pages. Same palette and recipes as the portfolio: #0b080c ground,
- * #eae5ec text, #c2a4ff accent, #2f2640 / #241d31 panel hairlines, monospace
+ * var(--ink) text, #c2a4ff accent, var(--line) / var(--line) panel hairlines, monospace
  * eyebrows, and the fixed .header from Navbar.css.
  */
 
@@ -23,11 +23,11 @@
   margin-bottom: 28px;
   font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.5px;
-  color: #8f83a5;
+  color: var(--muted);
 }
-.post-crumbs a { color: #b9aecb; }
+.post-crumbs a { color: var(--muted); }
 .post-crumbs a:hover { color: var(--accentColor); }
-.post-crumbs [aria-current] { color: #8f83a5; }
+.post-crumbs [aria-current] { color: var(--muted); }
 
 .post-header h1,
 .blog-index-header h1 {
@@ -36,7 +36,7 @@
   line-height: 1.08;
   font-weight: 650;
   letter-spacing: -0.035em;
-  color: #eae5ec;
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -44,7 +44,7 @@
   margin: 0 0 22px;
   font-size: 19px;
   line-height: 1.55;
-  color: #c9c0d5;
+  color: #2f3a32;
 }
 
 .post-meta {
@@ -53,17 +53,17 @@
   align-items: center;
   gap: 10px;
   font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #a99dbb;
+  color: var(--muted);
 }
-.post-meta a { color: #eae5ec; border-bottom: 1px solid #c2a4ff40; }
+.post-meta a { color: var(--ink); border-bottom: 1px solid var(--line); }
 
 /* Table of contents */
 .post-toc {
   margin: 44px 0 8px;
   padding: 22px 26px;
-  border: 1px solid #2f2640;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #100c15;
+  background: var(--surface);
 }
 .post-toc ol {
   margin: 14px 0 0;
@@ -72,17 +72,17 @@
   column-gap: 32px;
   font-size: 14px;
   line-height: 1.9;
-  color: #8f83a5;
+  color: var(--muted);
 }
 .post-toc li { break-inside: avoid; }
-.post-toc a { color: #c9c0d5; }
+.post-toc a { color: #2f3a32; }
 .post-toc a:hover { color: var(--accentColor); }
 
 /* Body copy */
 .post-body {
   font-size: 17.5px;
   line-height: 1.8;
-  color: #c9c0d5;
+  color: #2f3a32;
 }
 .post-body section { margin-top: 64px; }
 .post-body h2 {
@@ -91,7 +91,7 @@
   line-height: 1.2;
   font-weight: 620;
   letter-spacing: -0.025em;
-  color: #eae5ec;
+  color: var(--ink);
 }
 .post-body h2::before {
   content: "";
@@ -107,9 +107,9 @@
 .post-body li { margin-bottom: 10px; padding-left: 4px; }
 .post-body li::marker { color: var(--accentColor); }
 .post-body a {
-  color: #eae5ec;
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: #c2a4ff70;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
@@ -119,9 +119,9 @@
 .table-wrap {
   margin: 8px 0 26px;
   overflow-x: auto;
-  border: 1px solid #2f2640;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #100c15;
+  background: var(--surface);
 }
 .post-body table {
   width: 100%;
@@ -134,16 +134,16 @@
   padding: 12px 16px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid #241d31;
+  border-bottom: 1px solid var(--line);
 }
 .post-body thead th {
   font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
   text-transform: uppercase;
   letter-spacing: 1.2px;
-  color: #b9aecb;
-  background: #15101c;
+  color: var(--muted);
+  background: var(--paper);
 }
-.post-body tbody th { color: #eae5ec; font-weight: 600; white-space: nowrap; }
+.post-body tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .post-body thead th:first-child { white-space: nowrap; }
 .post-body tbody tr:last-child th,
 .post-body tbody tr:last-child td { border-bottom: 0; }
@@ -152,17 +152,17 @@
 .post-figure {
   margin: 34px 0 34px;
   padding: 18px;
-  border: 1px solid #2f2640;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #100c15;
+  background: var(--surface);
 }
 .post-figure img { display: block; width: 100%; height: auto; }
 .post-figure figcaption {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #241d31;
+  border-top: 1px solid var(--line);
   font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #a99dbb;
+  color: var(--muted);
 }
 
 /* Sources */
@@ -178,16 +178,16 @@
   gap: 24px;
   margin-top: 72px;
   padding-top: 32px;
-  border-top: 1px solid #2f2640;
+  border-top: 1px solid var(--line);
 }
-.post-author { max-width: 520px; color: #b9aecb; font-size: 15px; }
+.post-author { max-width: 520px; color: var(--muted); font-size: 15px; }
 .post-author p { margin: 0 0 12px; }
-.post-author-name { font-size: 22px; font-weight: 650; color: #eae5ec; letter-spacing: -0.02em; }
+.post-author-name { font-size: 22px; font-weight: 650; color: var(--ink); letter-spacing: -0.02em; }
 .post-author-name span { color: var(--accentColor); }
 .post-back {
   font-size: 13px;
   padding: 10px 14px;
-  border: 1px solid #c2a4ff35;
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
@@ -197,13 +197,13 @@
 .post-card-link {
   display: block;
   overflow: hidden;
-  border: 1px solid #2f2640;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #100c15;
+  background: var(--surface);
   transition: border-color 0.25s, transform 0.25s;
 }
-.post-card-link:hover { color: inherit; border-color: #c2a4ff70; transform: translateY(-2px); }
-.post-card-link img { display: block; width: 100%; height: auto; border-bottom: 1px solid #241d31; }
+.post-card-link:hover { color: inherit; border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-2px); }
+.post-card-link img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
 .post-card-body { padding: 24px 26px 26px; }
 .post-card-body h2 {
   margin: 10px 0 12px;
@@ -211,9 +211,9 @@
   line-height: 1.25;
   font-weight: 620;
   letter-spacing: -0.02em;
-  color: #eae5ec;
+  color: var(--ink);
 }
-.post-card-body > p:not(.section-eyebrow) { margin: 0 0 16px; color: #c9c0d5; line-height: 1.6; }
+.post-card-body > p:not(.section-eyebrow) { margin: 0 0 16px; color: #2f3a32; line-height: 1.6; }
 
 @media (max-width: 700px) {
   .post,
@@ -222,3 +222,12 @@
   .post-body { font-size: 16.5px; }
   .post-figure { padding: 10px; margin-left: -8px; margin-right: -8px; }
 }
+
+/* Light redesign: shared section eyebrow and back link as plain text. */
+.blog-body .section-eyebrow { font-size: .92rem; letter-spacing: normal; text-transform: none; color: var(--accent); font-weight: 560; }
+.post-back:hover { border-color: var(--accent); }
+.post-crumbs, .post-meta, .post-figure figcaption, .post-body thead th { font-family: inherit; letter-spacing: normal; }
+.post-body thead th { text-transform: none; font-size: 13px; font-weight: 600; }
+.post-crumbs { font-size: 14px; }
+.post-meta { font-size: 14px; }
+.post-figure figcaption { font-size: 13.5px; }
