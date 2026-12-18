@@ -11,6 +11,11 @@
       "source": "/blog/index.html",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/Saim_Zaib_DevOps_Resume.pdf",
+      "destination": "/Saim_Zaib_DevSecOps_Resume.pdf",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -73,7 +78,7 @@
       ]
     },
     {
-      "source": "/Saim_Zaib_DevOps_Resume.pdf",
+      "source": "/Saim_Zaib_DevSecOps_Resume.pdf",
       "headers": [
         {
           "key": "Cache-Control",
@@ -91,6 +96,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/certs/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
         }
       ]
     }

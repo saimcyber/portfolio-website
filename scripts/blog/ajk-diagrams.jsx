@@ -1,19 +1,19 @@
 // Diagrams for the "Calls On, Data Off" blog post.
 // Rendered to static SVG files by scripts/blog/render-diagrams.mjs, using the
-// site's dark palette. Edit here, then run: npm run blog:diagrams
+// site's light "Cable" palette. Edit here, then run: npm run blog:diagrams
 
 const T = {
-  ink: "#eae5ec",
-  quiet: "#a99dbb",
-  edge: "#8f83a5",
-  grid: "#2f2640",
-  tint: "#17111f",
-  accent: "#c2a4ff",
-  good: "#7ee2a0",
-  warn: "#ffb066",
-  crit: "#ff6b7a",
+  ink: "#18211b",
+  quiet: "#545e57",
+  edge: "#7c877e",
+  grid: "#c9d0c2",
+  tint: "#e3e9de",
+  accent: "#2c6a3d",
+  good: "#0f7a6c",
+  warn: "#a8550f",
+  crit: "#b42335",
 };
-const FONT = "Geist, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const FONT = "Instrument Sans, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 const phone = (x, y, c) => (
   <g fill="none" stroke={c} strokeWidth="2">
@@ -128,14 +128,14 @@ export const BlackoutMap = () => {
         <g fill="none" stroke={T.accent} strokeWidth="1" strokeOpacity="0.45" strokeDasharray="3 4">
           {[10, 20, 30, 40].map((r) => <circle key={r} cx={p.murree.x} cy={p.murree.y} r={r * km} />)}
         </g>
-        <path d={river} fill="none" stroke="#7fb4ff" strokeWidth="4" strokeOpacity="0.55" strokeLinecap="round" />
+        <path d={river} fill="none" stroke="#3d7bb8" strokeWidth="4" strokeOpacity="0.55" strokeLinecap="round" />
       </g>
       <rect x="24" y="112" width="712" height="648" rx="12" fill="none" stroke={T.grid} strokeWidth="1.25" />
       <text x="176" y="274" fontSize="10.5" fill={T.accent}>10 km</text>
       <text x="380" y="312" fontSize="10.5" fill={T.accent}>20 km</text>
       <text x="484" y="274" fontSize="10.5" fill={T.accent}>30 km</text>
       <text x="588" y="236" fontSize="10.5" fill={T.accent}>40 km</text>
-      <text x="420" y="700" fontSize="11.5" fontStyle="italic" fill="#7fb4ff">Jhelum river</text>
+      <text x="420" y="700" fontSize="11.5" fontStyle="italic" fill="#3d7bb8">Jhelum river</text>
       <g fill="none" stroke={T.accent} strokeWidth="1.5" strokeDasharray="6 4">
         <path d={`M${p.murree.x} ${p.murree.y}L331 417M382 425L${p.rwk.x} ${p.rwk.y}`} />
         <path d={`M${p.murree.x} ${p.murree.y}L338 351M390 339L${p.bagh.x} ${p.bagh.y}`} />
@@ -284,7 +284,7 @@ export const TerrainProfile = () => (
   <Svg w={760} h={420} label="A ridge-top antenna can reach a cell the shutdown order does not list">
     <text x="24" y="32" fontSize="15" fontWeight="600" fill={T.ink}>A ridge-top antenna can reach a cell the shutdown order does not list</text>
     <path d="M24 370L24 250C70 200 100 152 130 150C170 148 210 210 250 260C300 320 340 340 380 340C420 340 470 300 520 260C570 225 610 208 640 208C680 208 710 220 736 230L736 370Z" fill={T.tint} stroke={T.edge} strokeWidth="1.5" />
-    <ellipse cx="380" cy="338" rx="22" ry="4" fill="#7fb4ff" fillOpacity="0.8" />
+    <ellipse cx="380" cy="338" rx="22" ry="4" fill="#3d7bb8" fillOpacity="0.8" />
     <text x="380" y="362" textAnchor="middle" fontSize="11.5" fontStyle="italic" fill={T.quiet}>Jhelum river valley</text>
     <text x="110" y="356" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={T.quiet}>PUNJAB</text>
     <text x="640" y="356" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={T.quiet}>AZAD JAMMU AND KASHMIR</text>

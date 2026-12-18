@@ -2,7 +2,6 @@
 // It only pulls in the site's fonts and styles and drives the reading-progress
 // bar, so the pages stay fully readable without JavaScript.
 import "../index.css";
-import "../components/styles/style.css";
 import "../components/styles/Navbar.css";
 import "./blog.css";
 

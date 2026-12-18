@@ -1,12 +1,20 @@
-.header { position: fixed; z-index: 9999; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 24px; width: calc(100% - 64px); max-width: 1400px; padding: 16px 24px; box-sizing: border-box; border: 1px solid #c2a4ff20; border-radius: 12px; background: #0b080cd9; backdrop-filter: blur(18px); }
-.navbar-title { font-size: 15px; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
-.navbar-title span { color: var(--accentColor); }
-.header ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 30px; }
-.header ul a { display: block; padding: 10px 0; font-size: 10px; letter-spacing: 1px; color: #b9aecb; transition: color .2s; }
-.header ul a[aria-current], .header ul a:hover { color: var(--accentColor); }
-.navbar-connect { font-size: 11px; padding: 10px 14px; border: 1px solid #c2a4ff35; border-radius: 6px; white-space: nowrap; order: 3; }
-.nav-fade, .landing-circle1, .landing-circle2 { display: none; }
-.nav-progress { position: fixed; height: 2px; width: 100%; background: var(--accentColor); left: 0; top: 0; z-index: 10000; transform: scaleX(0); transform-origin: left; pointer-events: none; }
-@media (max-width: 1000px) { .navbar-connect { display: none; } .header ul { gap: 24px; } }
-@media (max-width: 700px) { .header { width: calc(100% - 28px); top: 10px; padding: 12px 16px 8px; gap: 8px; flex-wrap: wrap; } .navbar-title { font-size: 15px; } .header ul { width: 100%; justify-content: space-between; gap: 10px; } .header ul a { font-size: 9px; min-height: 24px; display: flex; align-items: center; } }
-@media (max-width: 400px) { .header ul { gap: 4px; } .header ul a { letter-spacing: .4px; } }
+/* Fixed top bar. The blog pages reuse this markup and these class names. */
+.header { position: fixed; z-index: 9999; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 24px; width: calc(100% - 2 * var(--pad, 24px)); max-width: 1400px; padding: 10px 12px 10px 20px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.navbar-title { font-size: 1.05rem; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
+.header ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 26px; }
+.header ul a { display: block; padding: 8px 0; font-size: .98rem; color: var(--muted); transition: color .2s; }
+.header ul a[aria-current], .header ul a:hover { color: var(--ink); }
+.header ul a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+.navbar-connect { font-size: .98rem; font-weight: 590; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); white-space: nowrap; transition: background-color .2s; }
+.navbar-connect:hover { background: var(--accent-strong); color: var(--on-accent); }
+.nav-progress { position: fixed; height: 2px; width: 100%; background: var(--accent); left: 0; top: 0; z-index: 10000; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+/* Retired hover-roll markup, in case an old cached blog page still carries it. */
+.hover-link > .hover-in > div { display: none; }
+@media (max-width: 1080px) { .header ul { gap: 18px; } .header ul a { font-size: .92rem; } }
+@media (max-width: 900px) {
+  .header { flex-wrap: wrap; gap: 4px 12px; padding: 10px 12px 6px 16px; }
+  .header ul { order: 3; width: 100%; gap: 0 16px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .header ul::-webkit-scrollbar { display: none; }
+  .header ul a { white-space: nowrap; min-height: 32px; display: flex; align-items: center; padding: 0; font-size: .92rem; }
+  .navbar-connect { padding: 7px 12px; font-size: .9rem; }
+}

@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
-import HoverLinks from "./HoverLinks";
 import { personal } from "../data/content";
 import "./styles/Navbar.css";
 
+/** Section links. The blog pages repeat this list in static HTML. */
+const LINKS: [string, string][] = [
+  ["work", "Work"],
+  ["open-source", "Open source"],
+  ["certifications", "Certifications"],
+  ["career", "Experience"],
+  ["contact", "Contact"],
+];
 
 const Navbar = () => {
   const [active, setActive] = useState("landingDiv");
   useEffect(() => {
     let frame = 0;
     const update = () => {
-      const ids = ["landingDiv", "about", "career", "work", "contact"];
+      const ids = ["landingDiv", ...LINKS.map(([id]) => id)];
       let current = ids[0];
       ids.forEach((id) => { if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * .4) current = id; });
       setActive(current);
@@ -24,12 +31,27 @@ const Navbar = () => {
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-
     const navigate = (hash: string, animate: boolean, focus = false) => {
       const target = document.getElementById(hash.slice(1) || "landingDiv");
       if (!target) return;
-      const offset = hash && hash !== "#landingDiv" ? 110 : 0;
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: animate && !reducedMotion ? "smooth" : "instant" });
+      const header = document.querySelector<HTMLElement>(".header");
+      const offset = hash && hash !== "#landingDiv" ? (header ? header.getBoundingClientRect().bottom + 16 : 90) : 0;
+      const destination = () => Math.min(target.getBoundingClientRect().top + window.scrollY - offset, document.documentElement.scrollHeight - window.innerHeight);
+      const smooth = animate && !reducedMotion;
+      window.scrollTo({ top: destination(), behavior: smooth ? "smooth" : "instant" });
+      // Sections above the target (the footprint) can grow while the page scrolls past them;
+      // settle on the target's final position once the scroll ends.
+      if (smooth) {
+        let settled = false;
+        const settle = () => {
+          if (settled) return;
+          settled = true;
+          window.removeEventListener("scrollend", settle);
+          if (Math.abs(window.scrollY - destination()) > 4) window.scrollTo({ top: destination(), behavior: "instant" });
+        };
+        window.addEventListener("scrollend", settle);
+        window.setTimeout(settle, 1500);
+      }
       if (focus) {
         target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
@@ -70,46 +92,17 @@ const Navbar = () => {
   return (
     <>
       <nav className="header" aria-label="Main navigation">
-        <a href="/" data-home aria-label="Saim Zaib home" className="navbar-title" data-cursor="disable">
-          {personal.fullName}<span>.</span>
-        </a>
-        <a
-          href={`mailto:${personal.email}`}
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          Let's talk ↗
-        </a>
+        <a href="/" data-home className="navbar-title">{personal.fullName}</a>
         <ul>
-          <li><a href="#landingDiv" aria-current={active === "landingDiv" ? "location" : undefined}><HoverLinks text="HOME" /></a></li>
-          <li>
-            <a data-href="#about" href="#about" aria-current={active === "about" ? "location" : undefined}>
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#career" href="#career" aria-current={active === "career" ? "location" : undefined}>
-              <HoverLinks text="CAREER" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work" aria-current={active === "work" ? "location" : undefined}>
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a href="/blog">
-              <HoverLinks text="BLOG" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact" aria-current={active === "contact" ? "location" : undefined}>
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
+          {LINKS.map(([id, label]) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>{label}</a>
+            </li>
+          ))}
+          <li><a href="/blog">Blog</a></li>
         </ul>
+        <a href={personal.resume} className="navbar-connect" target="_blank" rel="noopener">Resume</a>
       </nav>
-
       <div className="nav-progress" aria-hidden="true" />
     </>
   );

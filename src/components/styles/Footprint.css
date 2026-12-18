@@ -3,7 +3,7 @@
  *
  * Palette deliberately matches Terminal.css so this reads as the same
  * system as the hidden shell rather than a bolted-on widget: panel
- * #0b080c, body text #b9aecb, accent #c2a4ff, warn #ffb066.
+ * var(--surface), body text var(--ink), accent var(--accent), warn var(--warn).
  */
 
 .footprint-section {
@@ -45,27 +45,27 @@
 /*
  * The section's headline. Deliberately the loudest element here: a tinted
  * panel with an accent hairline along the top, against cards that are flat
- * #0b080c with a plain border. That contrast is what makes the section read
+ * var(--surface) with a plain border. That contrast is what makes the section read
  * as a feature rather than a spec table.
  */
 .fp-band {
   position: relative;
   margin-bottom: 34px;
   padding: 30px 34px 32px;
-  border: 1px solid #4a3a6b;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
   border-radius: 14px;
   background:
     radial-gradient(
       130% 170% at 0% 0%,
-      rgba(194, 164, 255, 0.16),
+      color-mix(in srgb, var(--accent) 16%, transparent),
       transparent 62%
     ),
-    #0e0a14;
+    var(--surface);
   /* Lifts the band off the page so it reads as the section's headline rather
-     than a seventh card. The cards are flat #0b080c with a plain border and
+     than a seventh card. The cards are flat var(--surface) with a plain border and
      no shadow, so this contrast is doing the "highlight" work. */
-  box-shadow: 0 26px 60px -34px rgba(194, 164, 255, 0.5),
-    inset 0 1px 0 0 rgba(194, 164, 255, 0.08);
+  box-shadow: 0 26px 60px -34px color-mix(in srgb, var(--accent) 50%, transparent),
+    inset 0 1px 0 0 color-mix(in srgb, var(--accent) 8%, transparent);
   overflow: hidden;
 }
 .fp-band::before {
@@ -107,11 +107,11 @@
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(194, 164, 255, 0.45);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
   }
   50% {
     opacity: 0.55;
-    box-shadow: 0 0 0 6px rgba(194, 164, 255, 0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent);
   }
 }
 /* A steady dot still communicates "live" without the motion. */
@@ -130,7 +130,7 @@
    half that might be empty. Drops away with the single-column stack. */
 .fp-band-half + .fp-band-half {
   padding-left: 44px;
-  border-left: 1px solid #2f2640;
+  border-left: 1px solid var(--line);
   margin-left: -22px;
 }
 .fp-band-label {
@@ -138,7 +138,7 @@
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #a99dbb;
+  color: var(--muted);
   margin-bottom: 12px;
 }
 .fp-band-value {
@@ -147,7 +147,7 @@
   font-size: 30px;
   line-height: 1.15;
   font-weight: 500;
-  color: #eae5ec;
+  color: var(--ink);
   word-break: break-all;
 }
 .fp-band-hash {
@@ -160,7 +160,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #a99dbb;
+  color: var(--muted);
 }
 
 /*
@@ -181,8 +181,8 @@
 }
 
 .fp-card {
-  background-color: #0b080c;
-  border: 1px solid #2f2640;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 22px 24px;
 }
@@ -200,7 +200,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 6px 0;
-  border-bottom: 1px solid #1a1522;
+  border-bottom: 1px solid var(--line);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.5;
@@ -209,11 +209,11 @@
   border-bottom: none;
 }
 .fp-label {
-  color: #a99dbb;
+  color: var(--muted);
   flex: none;
 }
 .fp-value {
-  color: #b9aecb;
+  color: var(--ink);
   text-align: right;
   word-break: break-word;
 }
@@ -222,20 +222,20 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.6;
-  color: #9c92ac;
+  color: var(--muted);
   margin: 10px 0 0;
 }
 .fp-note a {
   color: var(--accentColor);
 }
 .fp-warn {
-  color: #ffb066;
+  color: var(--warn);
 }
 .fp-good {
-  color: #c2a4ff;
+  color: var(--accent);
 }
 .fp-flag {
-  color: #ffb066;
+  color: var(--warn);
 }
 .fp-hash {
   color: var(--accentColor);
@@ -247,7 +247,7 @@
   align-items: center;
   gap: 14px;
   margin: 56px 0 28px;
-  color: #a99dbb;
+  color: var(--muted);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -258,7 +258,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #2c2338;
+  background-color: var(--line);
 }
 
 .fp-gps {
@@ -273,10 +273,10 @@
   margin-top: 16px;
   padding: 12px 28px;
   border-radius: 100px;
-  border: 1px solid #4b3a6b;
-  background-color: #1c1526;
-  color: #eae5ec;
-  font-family: "Geist", sans-serif;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--ink);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -325,7 +325,7 @@
     padding-left: 0;
     margin-left: 0;
     border-left: none;
-    border-top: 1px solid #2f2640;
+    border-top: 1px solid var(--line);
     padding-top: 24px;
   }
   .fp-band-value {
@@ -352,3 +352,21 @@
     text-align: left;
   }
 }
+
+/* ---- Light redesign: align the section with the rest of the page ---- */
+.footprint-section { width: min(var(--max), calc(100% - 2 * var(--pad))); padding: clamp(4rem, 8vw, 7.5rem) 0; }
+.fp-intro { margin: 0 0 2.5rem; max-width: 760px; text-align: left; }
+.fp-eyebrow { font: inherit; font-size: 1rem; letter-spacing: normal; text-transform: none; color: var(--muted); margin: 0 0 .6rem; }
+.fp-title { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 560; line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+.fp-band { background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+.fp-card h3 { font-size: .95rem; letter-spacing: normal; text-transform: none; font-weight: 600; }
+.fp-band-label, .fp-divider { letter-spacing: .5px; }
+.fp-gps-btn { color: var(--on-accent); font-size: 1rem; font-weight: 590; }
+.fp-gps-btn:hover { background-color: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+@media only screen and (max-width: 900px) { .footprint-section { padding: 4rem 0; } }
+/* Labels as plain text; the monospace is kept for the values themselves. */
+.fp-band-status, .fp-band-label, .fp-divider { font-family: inherit; text-transform: none; letter-spacing: normal; font-size: .92rem; }
+.fp-label { font-family: inherit; font-size: .9rem; }
+.fp-band { box-shadow: none; }
+.footprint-section { padding: clamp(3.25rem, 5.5vw, 5.5rem) 0; }
+.fp-divider { margin: 2.5rem 0 1rem; }
